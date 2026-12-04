@@ -32,6 +32,3 @@ data class JobStatusResponse(
     val error: String? = null
 )
 
-data class CreateResponse(val id: String)
-
-data class StatusResponse(val status: String)

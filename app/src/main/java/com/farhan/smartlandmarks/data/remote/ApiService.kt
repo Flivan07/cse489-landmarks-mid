@@ -3,6 +3,7 @@ package com.farhan.smartlandmarks.data.remote
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.http.*
+import okhttp3.ResponseBody
 
 interface ApiService {
 
@@ -22,13 +23,13 @@ interface ApiService {
         @Part("lat") lat: RequestBody,
         @Part("lon") lon: RequestBody,
         @Part image: MultipartBody.Part?
-    ): CreateResponse
+    ): ResponseBody
 
     @FormUrlEncoded
     @POST("api.php?action=delete_landmark")
-    suspend fun deleteLandmark(@Field("id") id: Int): StatusResponse
+    suspend fun deleteLandmark(@Field("id") id: Int): ResponseBody
 
     @FormUrlEncoded
     @POST("api.php?action=restore_landmark")
-    suspend fun restoreLandmark(@Field("id") id: Int): StatusResponse
+    suspend fun restoreLandmark(@Field("id") id: Int): ResponseBody
 }
