@@ -21,12 +21,21 @@ class LandmarkRepository(context: Context) {
     val visits = db.visitDao().observeAll()
 
     suspend fun refresh(): Result<Unit> = try {
-        val list = api.getLandmarks()
-            .filter { it.isActive == 1 }
-            .map {
-                LandmarkEntity(it.id, it.title, it.lat, it.lon, it.image,
-                    it.visitCount, it.avgDistance, it.score)
-            }
+        val list = api.getLandmarks().mapNotNull {
+            val lat = it.lat ?: return@mapNotNull null
+            val lon = it.lon ?: return@mapNotNull null
+            if ((it.isActive ?: 1) != 1) return@mapNotNull null
+            LandmarkEntity(
+                id = it.id,
+                title = it.title?.takeIf { t -> t.isNotBlank() } ?: "Untitled",
+                lat = lat,
+                lon = lon,
+                image = it.image,
+                visitCount = it.visitCount ?: 0,
+                avgDistance = it.avgDistance ?: 0.0,
+                score = it.score ?: 0.0
+            )
+        }
         db.landmarkDao().replaceAll(list)
         Result.success(Unit)
     } catch (e: Exception) {
